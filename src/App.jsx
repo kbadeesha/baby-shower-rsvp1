@@ -71,7 +71,7 @@ function App() {
       <section className="invitation" id="home" aria-labelledby="invitation-title">
         <div className="invitation-frame">
           <div className="invitation-copy">
-            <p className="eyebrow"><span /> A joyful little celebrationsss <span /></p>
+            <p className="eyebrow"><span /> A joyful little celebration <span /></p>
             <h1 id="invitation-title">
               A little
               <span className="headline-script">one is on the way</span>
