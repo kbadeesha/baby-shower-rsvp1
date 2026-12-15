@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import avatarImg from './assets/avatar.webp'
 import './App.css'
 
@@ -36,6 +36,46 @@ function App() {
   const [attendance, setAttendance] = useState('yes')
   const [prediction, setPrediction] = useState('')
   const [status, setStatus] = useState('idle')
+  const [isAudioMuted, setIsAudioMuted] = useState(false)
+  const [audioMessage, setAudioMessage] = useState('')
+  const backgroundAudioRef = useRef(null)
+
+  useEffect(() => {
+    const audio = backgroundAudioRef.current
+    if (!audio) return
+
+    audio.play().catch((error) => {
+      if (error.name === 'NotAllowedError') {
+        audio.muted = true
+        setIsAudioMuted(true)
+        audio.play().then(
+          () => setAudioMessage('Tap the speaker to unmute the music.'),
+          () => setAudioMessage('Tap the speaker to start the music.'),
+        )
+        return
+      }
+
+      setAudioMessage('Background music could not be played.')
+    })
+  }, [])
+
+  function toggleBackgroundAudio() {
+    const audio = backgroundAudioRef.current
+    if (!audio) return
+
+    const nextMuted = !audio.muted
+    audio.muted = nextMuted
+    setIsAudioMuted(nextMuted)
+    setAudioMessage('')
+
+    if (!nextMuted) {
+      audio.play().catch(() => {
+        audio.muted = true
+        setIsAudioMuted(true)
+        setAudioMessage('Tap the speaker to start the music.')
+      })
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -76,6 +116,38 @@ function App() {
 
   return (
     <main>
+      <audio
+        ref={backgroundAudioRef}
+        className="background-audio"
+        src="/music/gentle-baby-shower.wav"
+        autoPlay
+        loop
+        preload="auto"
+        aria-label="Calming original baby-shower instrumental"
+      />
+      <div className="background-audio-control">
+        <button
+          className="background-audio-toggle"
+          type="button"
+          onClick={toggleBackgroundAudio}
+          aria-label={isAudioMuted ? 'Unmute background music' : 'Mute background music'}
+          aria-pressed={!isAudioMuted}
+          title={isAudioMuted ? 'Unmute background music' : 'Mute background music'}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
+            {isAudioMuted ? (
+              <path d="m17 9 5 6m0-6-5 6" />
+            ) : (
+              <>
+                <path d="M16 9a5 5 0 0 1 0 6" />
+                <path d="M18.5 6.5a9 9 0 0 1 0 11" />
+              </>
+            )}
+          </svg>
+        </button>
+        {audioMessage && <span className="background-audio-status" role="status">{audioMessage}</span>}
+      </div>
       <section className="cover" id="home" aria-labelledby="cover-title">
         <a className="back-button" href="#home" aria-label="Back to the top">
           <span aria-hidden="true">←</span> Back

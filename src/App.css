@@ -131,8 +131,60 @@ main {
   transform: translateY(-3px);
 }
 
+.background-audio {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.background-audio-control {
+  position: fixed;
+  z-index: 20;
+  top: 24px;
+  right: max(20px, calc(50% - 255px));
+}
+
+.background-audio-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 5px 16px rgba(80, 48, 96, 0.14);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.background-audio-toggle svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.background-audio-status {
+  position: absolute;
+  top: 51px;
+  right: 0;
+  width: max-content;
+  max-width: min(240px, 80vw);
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 5px 16px rgba(80, 48, 96, 0.1);
+  color: var(--ink);
+  font-size: 11px;
+}
+
 .open-invitation-button:focus-visible,
-.back-button:focus-visible {
+.back-button:focus-visible,
+.background-audio-toggle:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 4px;
 }
@@ -360,7 +412,11 @@ h1 {
 .sprig {
   position: absolute;
   z-index: 2;
+  display: block;
   width: 130px;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
   stroke: #8062a3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -947,6 +1003,11 @@ h1 {
     min-width: 88px;
     min-height: 38px;
     font-size: 13px;
+  }
+
+  .background-audio-control {
+    top: 18px;
+    right: 18px;
   }
 
   .cover-mantra {
