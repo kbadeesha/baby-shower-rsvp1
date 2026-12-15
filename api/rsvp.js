@@ -33,9 +33,9 @@ function makeAssertion(email, privateKey) {
   return `${unsignedToken}.${base64Url(signer.sign(privateKey))}`
 }
 
-function readField(body, field, maxLength) {
+function readField(body, field) {
   const value = body[field]
-  return typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
+  return typeof value === 'string' ? value.trim() : null
 }
 
 export default async function handler(req, res) {
@@ -49,19 +49,36 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please submit a valid RSVP.' })
   }
 
-  if (readField(body, 'website', 200)) {
+  const website = readField(body, 'website')
+  if (website === null || website) {
     return res.status(400).json({ error: 'Please submit a valid RSVP.' })
   }
 
-  const name = readField(body, 'name', 100)
-  const email = readField(body, 'email', 254)
-  const attendance = readField(body, 'attendance', 10)
-  const note = readField(body, 'note', 500)
-  const guestValue = readField(body, 'guests', 2)
+  const name = readField(body, 'name')
+  const email = readField(body, 'email')
+  const attendance = readField(body, 'attendance')
+  const note = readField(body, 'note')
+  const guestValue = readField(body, 'guests')
   const guests = Number(guestValue)
 
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ error: 'Please enter your name and a valid email address.' })
+  if (!name || name.length > 100) {
+    return res.status(400).json({ error: 'Please enter your name (up to 100 characters).' })
+  }
+
+  if (email === null || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Please enter a valid email address.' })
+  }
+
+  if (attendance === null) {
+    return res.status(400).json({ error: 'Please choose whether you can attend.' })
+  }
+
+  if (note === null || note.length > 500) {
+    return res.status(400).json({ error: 'Please keep your note to 500 characters or fewer.' })
+  }
+
+  if (guestValue === null || guestValue.length > 2) {
+    return res.status(400).json({ error: 'Please choose a valid guest count.' })
   }
 
   if (attendance !== 'yes' && attendance !== 'no') {
