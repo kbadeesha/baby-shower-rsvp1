@@ -57,6 +57,7 @@ export default async function handler(req, res) {
   const name = readField(body, 'name')
   const email = readField(body, 'email')
   const attendance = readField(body, 'attendance')
+  const prediction = readField(body, 'prediction')
   const note = readField(body, 'note')
   const guestValue = readField(body, 'guests')
   const guests = Number(guestValue)
@@ -71,6 +72,10 @@ export default async function handler(req, res) {
 
   if (attendance === null) {
     return res.status(400).json({ error: 'Please choose whether you can attend.' })
+  }
+
+  if (prediction === null || !['', 'boy', 'girl'].includes(prediction)) {
+    return res.status(400).json({ error: 'Please choose a valid baby prediction.' })
   }
 
   if (note === null || note.length > 500) {
@@ -115,7 +120,7 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: 'We could not connect to the RSVP sheet. Please try again later.' })
     }
 
-    const range = encodeURIComponent('RSVPs!A:G')
+    const range = encodeURIComponent('RSVPs!A:H')
     const sheetUrl =
       `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(GOOGLE_SHEET_ID)}` +
       `/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`
@@ -134,6 +139,7 @@ export default async function handler(req, res) {
           attendance === 'yes' ? guests : 0,
           note,
           'Website RSVP',
+          prediction ? prediction[0].toUpperCase() + prediction.slice(1) : 'No prediction',
         ]],
       }),
     })

@@ -1,5 +1,18 @@
 import { useState } from 'react'
+import avatarImg from './assets/avatar.webp'
 import './App.css'
+
+function ButterflyMark() {
+  return (
+    <svg className="butterfly-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M22 22C15 9 5 10 7 20c1 6 8 8 14 7-9 0-13 9-7 12 5 3 10-5 10-12" fill="#ef713d" stroke="#67408f" strokeWidth="2.5" />
+      <path d="M26 22c7-13 17-12 15-2-1 6-8 8-14 7 9 0 13 9 7 12-5 3-10-5-10-12" fill="#ef713d" stroke="#67408f" strokeWidth="2.5" />
+      <path d="M24 18v17M20 14l4 4 4-4" stroke="#67408f" strokeLinecap="round" strokeWidth="2.5" />
+      <circle cx="13" cy="20" r="2" fill="#f2bc48" />
+      <circle cx="35" cy="20" r="2" fill="#f2bc48" />
+    </svg>
+  )
+}
 
 function BotanicalSprig({ className = '' }) {
   return (
@@ -21,6 +34,7 @@ function BotanicalSprig({ className = '' }) {
 
 function App() {
   const [attendance, setAttendance] = useState('yes')
+  const [prediction, setPrediction] = useState('')
   const [status, setStatus] = useState('idle')
 
   async function handleSubmit(event) {
@@ -33,6 +47,7 @@ function App() {
       name: formData.get('name'),
       email: formData.get('email'),
       attendance,
+      prediction,
       guests: attendance === 'yes' ? formData.get('guests') : '0',
       note: formData.get('note'),
       website: formData.get('website'),
@@ -53,6 +68,7 @@ function App() {
       setStatus('success')
       form.reset()
       setAttendance('yes')
+      setPrediction('')
     } catch (error) {
       setStatus(error.message || 'We could not reach the RSVP service. Please try again.')
     }
@@ -60,6 +76,31 @@ function App() {
 
   return (
     <main>
+      <section className="cover" id="home" aria-labelledby="cover-title">
+        <a className="back-button" href="#home" aria-label="Back to the top">
+          <span aria-hidden="true">←</span> Back
+        </a>
+        <div className="cover-content">
+          <p className="cover-mantra">|| SHREE GANESHAY NAMAH ||</p>
+          <img
+            className="cover-avatar"
+            src={avatarImg}
+            alt="A joyful illustration of baby Lord Ganesha"
+          />
+          <h1 className="cover-title" id="cover-title">
+            <ButterflyMark />
+            <span>Baby Shower</span>
+            <ButterflyMark />
+          </h1>
+          <p className="cover-subtitle">
+            A Joyous Celebration of New Beginnings &amp;<br className="desktop-break" /> Auspicious Blessings
+          </p>
+          <a className="open-invitation-button" href="#rsvp">
+            Open Invitation
+          </a>
+        </div>
+      </section>
+
       <nav className="topbar" aria-label="Main navigation">
         <a className="wordmark" href="#home" aria-label="A little gathering home">
           <span className="wordmark-mark" aria-hidden="true">✳</span>
@@ -68,7 +109,7 @@ function App() {
         <a className="nav-link" href="#rsvp">Kindly reply <span aria-hidden="true">↗</span></a>
       </nav>
 
-      <section className="invitation" id="home" aria-labelledby="invitation-title">
+      <section className="invitation" id="invitation-details" aria-labelledby="invitation-title">
         <div className="invitation-frame">
           <div className="invitation-copy">
             <p className="eyebrow"><span /> A joyful little celebration <span /></p>
@@ -148,6 +189,36 @@ function App() {
             <span>RSVP</span>
             <p>Kindly reply for each person in your party.</p>
           </div>
+          <fieldset className="prediction-fieldset">
+            <legend>Boy or Girl?</legend>
+            <p className="prediction-game-title">Baby Gender Prediction Game</p>
+            <p className="prediction-description">
+              What do you think Aditya &amp; Diya are having? Cast your prediction below:
+            </p>
+            <div className="prediction-options">
+              <label className={prediction === 'boy' ? 'prediction-option selected' : 'prediction-option'}>
+                <input
+                  type="radio"
+                  name="prediction"
+                  value="boy"
+                  checked={prediction === 'boy'}
+                  onChange={() => setPrediction('boy')}
+                />
+                <span>Boy</span>
+              </label>
+              <label className={prediction === 'girl' ? 'prediction-option selected' : 'prediction-option'}>
+                <input
+                  type="radio"
+                  name="prediction"
+                  value="girl"
+                  checked={prediction === 'girl'}
+                  onChange={() => setPrediction('girl')}
+                />
+                <span>Girl</span>
+              </label>
+            </div>
+            <p className="prediction-optional">Joining the game is optional.</p>
+          </fieldset>
           <div className="form-row">
             <label>
               Your name <span aria-hidden="true">*</span>

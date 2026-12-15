@@ -1,7 +1,7 @@
 :root {
   font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
-  color: #2d3029;
-  background: #fbf9f4;
+  color: #513778;
+  background: #f3eaff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -9,13 +9,14 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
-  --paper: #f5f2e9;
-  --ink: #2d3029;
-  --muted: #77786d;
-  --line: #dedbd1;
-  --forest: #475b43;
-  --forest-dark: #354a36;
-  --terracotta: #a85f48;
+  --paper: #fffaff;
+  --ink: #513778;
+  --muted: #766b84;
+  --line: rgba(125, 91, 163, 0.24);
+  --forest: #8056a7;
+  --forest-dark: #6f478f;
+  --terracotta: #7b1e3d;
+  --gold: #c1a04e;
   --serif: 'Iowan Old Style', 'Baskerville', 'Palatino Linotype', Georgia, serif;
   --script: 'Iowan Old Style', 'Baskerville', 'Palatino Linotype', Georgia, serif;
 }
@@ -32,6 +33,15 @@ html {
 body {
   min-width: 320px;
   margin: 0;
+  background-color: #f3eaff;
+  background-image:
+    radial-gradient(circle, rgba(116, 77, 157, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(247, 241, 255, 0.1), rgba(247, 241, 255, 0.1)),
+    url('./assets/cloud.jpg');
+  background-position: 0 0, center, center;
+  background-size: 15px 15px, cover, cover;
+  background-attachment: fixed;
+  background-repeat: repeat, no-repeat, no-repeat;
 }
 
 button,

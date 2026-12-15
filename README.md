@@ -9,7 +9,8 @@ Edit the invitation, host names, event date, venue, and RSVP deadline in `src/Ap
 ## Connect Google Sheets
 
 1. Create a Google Sheet and add a tab named `RSVPs`.
-2. Add these column headings in the first row: `Timestamp`, `Name`, `Email`, `Attendance`, `Guest count`, `Note`, `Source`.
+2. Add these column headings in the first row: `Timestamp`, `Name`, `Email`, `Attendance`, `Guest count`, `Note`, `Source`, `Prediction`.
+   If you already created the sheet, add `Prediction` as the heading in column H.
 3. In Google Cloud, enable the Google Sheets API and create a service account with a JSON key.
 4. Share the spreadsheet with the service account email address and give it Editor access.
 5. In your Vercel project, add these environment variables for the environments you will use:
